@@ -2,7 +2,9 @@
 
 **Multi-GPU prefill acceleration for llama.cpp** (MIT License)
 
-TurboPrefill improves multi-GPU pipeline utilization through execution scheduling rather than hardware-specific optimizations. Validated across NVIDIA Blackwell, Ampere, and Pascal architectures.
+TurboPrefill is designed to improve prefill performance in modern and future multi-GPU systems, particularly under interconnect bandwidth constraints.
+
+The acceleration is achieved through execution scheduling rather than simplification of model computations, without compromising mathematical correctness.
 
 Author: Serhii Trykhlieb
 Co-developer: Andrii Trykhlieb
@@ -47,15 +49,14 @@ For a detailed architectural discussion, see:
 | Configuration | Model | Pipeline Parallel (tok/s) | TurboPrefill (tok/s) | Speedup |
 |---------------|-------|-----------------:|---------------------:|---------:|
 | **2**× RTX PRO 5000  | Llama-3-70B | 923 | 1572 | **1.7×** |
-| **2**× GTX 1080 Ti | GPT-OSS-20B | 836 | 1302 | **1.6×** |
-| **4**× GTX 1080 Ti | GPT-OSS-20B | 778 | 1320 | **1.7×** |
 | **4**× RTX 3090 | GPT-OSS-120B | 1477 | 2758 | **1.9×** |
 | **4**× RTX 3090 | Llama-3-70B  | 400 | 1208 | **3.0×** |
 | **4**× RTX 5060 Ti | Qwen2.5-VL-72B  | 303 | 604 | **1.9×** |
-| **4**× RTX 5070 Ti | Llama-3-70B   | 301 | 919 | **3.0×** |
 | **4**× RTX 5070 Ti | Qwen3.6-27B-MTP  | 735 | 1611 | **2.1×** |
 | **5**× RTX 5060 Ti | GPT-OSS-120B | 1993 | 3886 | **1.9×** |
 | **8**× RTX 5060 Ti | GPT-OSS-120B | 1963 | 4380 | **2.2×** |
+| **5**× Radeon VII | Llama 3.1 8B Q8_0 | 226 | 846| **3.7×** |
+| **2**× GTX 1080 Ti | GPT-OSS-20B | 836 | 1302 | **1.6×** |
 | **10**× P104-100 (Pascal) | GPT-OSS-120B | 77 | 345 | **4.5×** |
 | **12**× P104-100 (Pascal) | Llama-3-70B | 37 | 199 | **5.3×** |
 | **6**× P104-100 (Pascal) | Qwen3.8-27b_Q8 | 99 | 315 | **3.1×** |
@@ -329,22 +330,17 @@ This suggests that TurboPrefill is not tied to a specific GPU count. The schedul
 
 ![VLM Response Latency](https://raw.githubusercontent.com/sergey-automation/TurboPrefill-VLM-Validation/main/benchmarks/Llama-3-70B-Dense/RTX3090_4x/parallel_1_output_tokens128/TurboPrefill_sm_tensor_pipeline_best_ub.png)
 
-2× GTX1080 gpt-oss-20b
-![Prefill Throughput on 4× RTX 3090](benchmarks/RTX1080_2x/2xRTX1080.png)
 
 TurboPrefill has been tested on multiple NVIDIA GPU generations and hardware configurations.
 
-Architecture	Hardware
-
-Pascal	NVIDIA P104-100
-
-Project: [gpt-oss-120b-p104-pascal](https://github.com/sergey-automation/gpt-oss-120b-p104-pascal)
-
-Ampere	NVIDIA RTX 3090
-
-Blackwell	NVIDIA RTX 5060 Ti 16GB
-
-Blackwell   RTX PRO 5000 
+| Architecture | Hardware |
+|---|---|
+| Blackwell | NVIDIA RTX PRO 5000 |
+| Blackwell | NVIDIA RTX 5070 Ti |
+| Blackwell | NVIDIA RTX 5060 Ti |
+| Ampere | NVIDIA RTX 3090 |
+| Pascal | NVIDIA P104-100 |
+| Vega (GCN 5.1) | AMD Radeon VII |
 
 
 The goal of these tests was not to optimize for a specific GPU architecture, but to verify that the scheduling approach remains effective across different generations of hardware.
@@ -374,7 +370,7 @@ https://github.com/sergey-automation/llama.cpp.git
 cd llama.cpp
 ```
 
-Current base: llama.cpp `b10335` (August 10, 2026).
+Original PoC base: llama.cpp b10335 (August 10, 2026).
 
 Clone the TurboPrefill repository (benchmark scripts, context files and documentation):
 

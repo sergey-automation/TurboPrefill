@@ -44,6 +44,11 @@ https://github.com/sergey-automation/TurboPrefill-MTP/blob/main/READMI.md
 For a detailed architectural discussion, see:
 [RFC: Intra-Prompt Pipeline Scheduling for Multi-GPU Prefill](doc/rfc_turboprefill.md)
 
+## Related optimization projects
+
+- [Parallel GPU Weight Loading](https://github.com/sergey-automation/parallel-gpu-weight-loading) — reducing model weight loading time.
+- [Parallel GPU Context Streaming](https://github.com/sergey-automation/parallel-gpu-context-streaming) — reducing context saving and restoration time and energy consumption through parallel data transfer between GPUs and storage.
+
 ### TurboPrefill Speedup over Pipeline Parallel at 16k Context Tokens
 
 | Configuration | Model | Pipeline Parallel (tok/s) | TurboPrefill (tok/s) | Speedup |
@@ -356,6 +361,8 @@ TurboPrefill targets prefill workloads only.
 The decode execution path remains unchanged.
 Testing on multiple models and hardware configurations showed that decode throughput did not meaningfully depend on whether TurboPrefill was enabled or disabled.
 The measured improvements therefore come from changes in prefill scheduling rather than from modifications to decode execution.
+
+While TurboPrefill accelerates context computation, [Parallel GPU Context Streaming](https://github.com/sergey-automation/parallel-gpu-context-streaming) aims to accelerate the saving and restoration of previously computed contexts by replacing sequential data transfer with parallel data transfer.
 
 ## Install
 

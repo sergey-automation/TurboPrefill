@@ -15,25 +15,27 @@ Support for new llama.cpp releases, hardware-specific optimization, AMD ROCm dev
 
 A separate AMD ROCm project aims to reduce GPU infrastructure cost per unit of inference capacity, building on TurboPrefill results already demonstrated on NVIDIA systems.
 
-We are looking for a partner for its commercialization, B2B development, and IP protection.
+We are looking for a partner for project commercialization and B2B development.
 
 This repository contains a file overlay for llama.cpp and helper scripts for running `llama-server` benchmarks.
 
 TurboPrefill is the first public proof-of-concept implementation of Intra-Prompt Pipeline Scheduling for Multi-GPU Prefill.
 
-[![Release](https://img.shields.io/github/v/release/sergey-automation/TurboPrefill)](https://github.com/sergey-automation/TurboPrefill/releases)
-
 Further development has added support for multi-user workloads, Vision Language Models (VLM), and Multi-Token Prediction (MTP) models. The implementation has also been validated on modern high-performance GPUs.
 
-The latest TurboPrefill version supports llama.cpp b12939 from December 2, 2026, and is available here:
+The latest version of TurboPrefill is based on llama.cpp b13361 (**December 16, 2026**), which supports **Qwen4**-35B-A3B, and is available here:
+https://github.com/sergey-automation/TurboPrefill/tree/main/TurboPrefill_b13361_v2.2
+
+The version with parallel GPU weight loading, which reduces model startup time when storage throughput exceeds the interface bandwidth of a single GPU, is available here:
+**https://github.com/sergey-automation/TurboPrefill/tree/main/TurboPrefill_llama.cpp_b13361_v2.2m**
+
+TurboPrefill version supports llama.cpp b12939 from December 2, 2026, and is available here:
 https://github.com/sergey-automation/TurboPrefill/tree/main/TurboPrefill_b12939_v2.2
 
 TurboPrefill for llama.cpp v0.6.0 (b11429, October 5, 2026) is available here:
 https://github.com/sergey-automation/TurboPrefill/tree/main/TurboPrefill_llama.cpp_b11429_v2.2m
 
 TurboPrefill v6.8 for Iwan Kawrakow's ik_llama.cpp has now been published in this repository. It is based on ik_llama.cpp build 5005, commit 3d27f5bb6348c4d79edded63b03e9a93efb2f80e from October 5, 2026.
-
-
 
 For reference, an earlier ready-to-use fork based on llama.cpp b10451 (August 16, 2026) is available here:  
 https://github.com/sergey-automation/llama.cpp/tree/turboprefill-mtp
@@ -65,6 +67,7 @@ For a detailed architectural discussion, see:
 | **10**× P104-100 (Pascal) | GPT-OSS-120B | 77 | 345 | **4.5×** |
 | **12**× P104-100 (Pascal) | Llama-3-70B | 37 | 199 | **5.3×** |
 | **6**× P104-100 (Pascal) | Qwen3.8-27b_Q8 | 99 | 315 | **3.1×** |
+| **6**× P104-100 (Pascal) | Qwen4-35b_Q8 + PLE BF16 | 302 | 496 | **1,6×** |
 
 ### TurboPrefill Speedup over Tensor Split at 16K Context Tokens
 
